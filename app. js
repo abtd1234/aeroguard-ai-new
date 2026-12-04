@@ -1,0 +1,45 @@
+let currentLanguage = "en";
+
+// Show selected section
+function showSection(sectionId) {
+  const sections = document.querySelectorAll(".section");
+
+  sections.forEach(function(section) {
+    section.classList.add("hidden");
+  });
+
+  const selectedSection = document.getElementById(sectionId);
+
+  if (selectedSection) {
+    selectedSection.classList.remove("hidden");
+  } else {
+    console.error("Section not found:", sectionId);
+  }
+}
+
+// Switch between English and Amharic
+function changeLanguage() {
+  currentLanguage = currentLanguage === "en" ? "am" : "en";
+
+  document.querySelectorAll(".en").forEach(function(element) {
+    element.classList.toggle("hidden", currentLanguage !== "en");
+  });
+
+  document.querySelectorAll(".am").forEach(function(element) {
+    element.classList.toggle("hidden", currentLanguage !== "am");
+  });
+
+  const languageButton = document.getElementById("languageButton");
+
+  if (languageButton) {
+    languageButton.textContent =
+      currentLanguage === "en" ? "አማርኛ" : "English";
+  }
+
+  document.documentElement.lang = currentLanguage;
+}
+
+// Start application
+document.addEventListener("DOMContentLoaded", function() {
+  showSection("dashboard");
+});
